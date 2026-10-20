@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Habilita formatação automática após edits de arquivo
+  "formatter": true,
+
+  // Ignora artefatos pesados do lab para não poluir o watcher
+  "watcher": {
+    "ignore": [
+      "datasets/**",
+      "artefatos/**",
+      "cache/**",
+      "ferramentas/**",
+      "projetos/**",
+      "node_modules/**",
+      ".venv/**",
+      "__pycache__/**"
+    ]
+  },
+
+  // Comandos reutilizáveis do laboratório
+  "commands": {
+    "experimento": {
+      "description": "Cria a esqueleto de um novo experimento (README, run, metrics)",
+      "template": "Crie um novo experimento chamado {{args}} na pasta experimentos/{{args}}. Inclua README.md com objetivo/hipótese/método/resultado, um run.py reprodutível e metrics.md para validação."
+    },
+    "validar": {
+      "description": "Roda a validação/certificação do experimento atual",
+      "template": "Execute os testes de validação do experimento atual, rode as métricas e produza um veredito PASS/FAIL com evidências em docs/certificacoes/."
+    }
+  },
+
+  // Plugins de produtividade para o laboratório
+  "plugins": [
+    "@tarquinen/opencode-dcp"
+  ],
+
+  "mcp": {
+    "servers": {
+      "playwright": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "@playwright/mcp@latest"
+        ]
+      }
+    }
+  }
+}
